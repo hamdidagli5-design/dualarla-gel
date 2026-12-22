@@ -1,7 +1,6 @@
 # Peygamberin İzinde: otomatik bölüm üretimi
 
 YouTube @1peygamberinizinde, kanal kimliği `UCxxTsqyjt970c8GD7FSxrrg`. 3 günde bir yatay (16:9) animasyon bölümü.
-Bu klasör, depodaki Dualarla Gel dosyalarından bağımsızdır; onlara dokunulmaz.
 
 - `seri.json`: bölüm sırası ve durumları. Sıradaki bölüm: `durum` alanı `bekliyor` olan ilk kayıt.
 - `bolumler/NN_ad.py`: bölümün metni ve sahneleri. Örnek: `02_idris.py`.
