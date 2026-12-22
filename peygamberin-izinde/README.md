@@ -22,7 +22,7 @@ Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 - Hz. Muhammed için "Peygamber Efendimiz"; diğerleri için "Hz.".
 - `alt` cümleleri kısa olsun, her biri nokta, soru işareti ya da iki nokta ile bitsin. "..." ve parantez kullanma.
 - Ayet/hadis kartında tırnak içindeki cümle `alt` listesinin son öğesi olur, önünde `pil` başlık bulunur.
-- Kapakta `KAPAK=dict(ust=..., alt='Hayatı', not_=..., svg=...)`; svg x 40-450, y 200-660 arasına çizilir.
+- Kapak: `KAPAK=dict(ust='Hz. X’in', alt='Hayatı', not_='kısa merak sorusu, en çok 28 harf')`. Sahne `sistem/arka/NN.jpg` dosyasından gelir (NN bölüm numarası); yoksa `genel.jpg` kullanılır ve bildirimde söylenir. Sorunun cevabı videoda olmalı.
 
 ## Rakip analizi, başlık ve açıklama (her bölümde, metni yazmadan önce)
 1. **Aranan ifade:** YouTube önerilerine bak: `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=tr&q=hz nuh` ve `q=nuh peygamber` (tarayıcıyla). Öneriler arama hacmi vermez; sayı uydurma.

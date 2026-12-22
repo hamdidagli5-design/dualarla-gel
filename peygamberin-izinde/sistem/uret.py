@@ -47,7 +47,5 @@ P=[sp.Popen(['python3',H/'ciz.py',j2,O/f'p{i}.mp4','par',str(i)]) for i in (0,1)
 assert all(p.wait()==0 for p in P)
 (O/'l.txt').write_text('file p0.mp4\nfile p1.mp4\n')
 calis('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',O/'l.txt','-i',O/'son.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O/f'{AD}.mp4')
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b=p.chromium.launch();s=b.new_page(viewport={'width':1280,'height':720});s.goto((H/'kapak.html').as_uri());s.evaluate('k=>doldur(k)',M.KAPAK);s.wait_for_timeout(300);s.screenshot(path=str(O/f'{AD}.jpg'),type='jpeg',quality=92);b.close()
+import kapak;kapak.yap(M.KAPAK,AD[:2],O/f'{AD}.jpg')
 calis('ffprobe','-v','error','-show_entries','format=duration,size','-of','csv',O/f'{AD}.mp4')
