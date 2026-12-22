@@ -13,6 +13,9 @@ const fr=(a,w)=>{const c=60,x=a,y=a+20,X=1080-a,Y=1920-a-20;P(`M${x+c} ${y}H${X-
 let sd=7;const R=()=>(sd=(sd*16807)%%2147483647)/2147483647;
 const br=(x,y,ang,L,n)=>{const g=document.createElementNS(N,'g');g.setAttribute('transform',`translate(${x} ${y}) rotate(${ang})`);S.append(g);const cy=t=>-Math.sin(t*2.2)*L*.11;let d='M0 0';for(let i=1;i<=20;i++)d+=`L${L*i/20} ${cy(i/20)}`;P(d,{fill:'none',stroke:'#77713f','stroke-width':4},g);for(let i=1;i<=n;i++){const t=i/n,s=i%%2?1:-1,l=(120-45*t)*(.85+R()*.3),w=l*.17,a=(i==n?-14:s*(38+R()*16)-8);P(`M0 0C${l*.3} ${-w} ${l*.75} ${-w} ${l} 0C${l*.7} ${w*.8} ${l*.3} ${w} 0 0Z`,{fill:'url(#l)',stroke:'#70743f','stroke-width':1.2,transform:`translate(${L*t} ${cy(t)}) rotate(${a})`},g);P(`M4 0L${l*.9} 0`,{stroke:'#fbf8dc','stroke-width':1.3,opacity:.6,transform:`translate(${L*t} ${cy(t)}) rotate(${a})`},g)}};
 br(1095,-20,150,330,12);br(1100,60,112,330,11);br(-10,1935,-56,380,13);br(-20,1700,-76,330,11);br(110,1940,-22,300,9);</script>'''
+KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Fon sesleri: Pixabay parçaları, yayınlanmış videoların ses kanalından alınır (sırayla döner)
+SESLER=['20261222_2_Uyku_Duasi_ney','20261223_1_Agri_Duasi_sufi','20261223_2_Hz_Yunus_Duasi_flut','20261224_2_Gece_Uyaninca_ney','20261224_1_Hz_Musa_Duasi_sufi']
 # Kullanım: python3 sablon/uret.py kartlar/2026-12-24.json CIKTI_KLASORU
 D=json.load(open(sys.argv[1]));C=D['videolar'];os.makedirs(sys.argv[2],exist_ok=True);os.chdir(sys.argv[2])
 with sync_playwright() as p:
@@ -57,3 +60,11 @@ for c in C:
         p.stdin.write(o.tobytes())
     p.stdin.close()
     assert p.wait()==0;os.replace(c['id']+'_tmp.mp4',c['id']+'.mp4')
+# fon sesini yerleştir (10,8 sn)
+import datetime
+gun=datetime.date.fromisoformat(D['tarih']).toordinal() if D.get('tarih') else 0
+for k,c in enumerate(C):
+    ses=c.get('ses') or SESLER[(gun*2+k)%len(SESLER)]
+    g=c['id']+'.mp4';y=c['id']+'_s.mp4'
+    subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','1','-i',g,'-i',f'{KOK}/videolar/{ses}.mp4','-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','copy','-t','10.8','-movflags','+faststart',y],check=True)
+    os.replace(y,g);print(c['id'],'ses:',ses)

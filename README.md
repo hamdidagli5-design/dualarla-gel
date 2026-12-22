@@ -23,3 +23,10 @@ Sığma: satırlar 100-980 piksel arasında kalmalı, başlık satırı en fazla
 4. **Etiketler (tags):** 5-8 tane, arama önerilerinden çıkan gerçek ifadeler.
 5. **Sonuçtan öğren:** Metricool istatistiklerinden veya kanal sayfasından son videoların izlenmesine bak; tutan konu ve başlık kalıbını sürdür, zayıf kalanı bırak.
 6. **Onay mesajında** her video için seçilen arama ifadesini ve başlığı neden seçtiğini bir cümleyle yaz; açıklama metnini de göster.
+
+## Fon sesi
+
+Sesler Pixabay'den (lisans: Pixabay Content License): "Meditation instrumental NEY" ve "Flute Moonlight" (PsyAI), "Whirling Silence" (Emand_Edroff).
+`uret.py` sesi kendiliğinden ekler ve beş bölümü sırayla döndürür; özel seçim için karta `"ses"` alanı yazılabilir (SESLER listesindeki adlardan biri).
+Parçaların ham hali depoya konmaz, yalnızca videoların içinde bulunur. `videolar/` içindeki bu beş dosya silinmemeli.
+İnternetten indirilmiş, izni belirsiz müzik kullanılmaz.
