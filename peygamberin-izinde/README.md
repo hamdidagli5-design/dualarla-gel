@@ -24,3 +24,11 @@ Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 - `alt` cümleleri kısa olsun, her biri nokta, soru işareti ya da iki nokta ile bitsin. "..." ve parantez kullanma.
 - Ayet/hadis kartında tırnak içindeki cümle `alt` listesinin son öğesi olur, önünde `pil` başlık bulunur.
 - Kapakta `KAPAK=dict(ust=..., alt='Hayatı', not_=..., svg=...)`; svg x 40-450, y 200-660 arasına çizilir.
+
+## Rakip analizi, başlık ve açıklama (her bölümde, metni yazmadan önce)
+1. **Aranan ifade:** YouTube önerilerine bak: `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=tr&q=hz nuh` ve `q=nuh peygamber` (tarayıcıyla). Öneriler arama hacmi vermez; sayı uydurma.
+2. **Rakipler:** YouTube'da "hz X hayatı" araması (bulut tarayıcı; olmazsa WebSearch). İlk 10-15 sonuçta başlık, kanal, izlenme, yaş ve süreyi not et. Ham izlenmeye değil, videonun kendi kanalının olağan izlenmesini kaç kat aştığına ve yeni videolara ağırlık ver. İlk 3 videonun açıklamasının ilk iki satırına bak.
+3. **Aktar:** tutan açıyı ve kalıbı al, cümleyi kopyalama. Tutan açı zayıf rivayete ya da korku/abartıya dayanıyorsa kullanma. Başlıkta vaat edilen şey videoda mutlaka geçsin.
+4. **Başlık:** en çok aranan ifade başta aynen ("Hz. Nuh'un Hayatı ve Kıssası"), sonra `|` ve merak uyandıran doğru bir ifade. En çok 100, ideal 60-80 karakter; önemli kısım ilk 45 karakterde. Tamamı büyük harf olmaz.
+5. **Açıklama:** ilk cümlede aranan ifade; "Bu videoda" altında 3-4 madde; Kaynaklar satırı (rivayetler ayrıca belirtilir); sıradaki bölüm; abone daveti; 3 etiket. tags: 6-8 gerçek arama ifadesi.
+6. **Öğren:** Metricool'dan önceki bölümlerin izlenmesine bak; tutan kalıbı sürdür. Seçimi ve nedenini `analiz.md` dosyasına 3 satırla ekle.
