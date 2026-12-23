@@ -7,3 +7,8 @@
 - Öne çıkanlar: Sözler Köşkü "NUH TUFANI! Hz. Nuh'un Hayatı" 3,6 Mn (9 ay), "Kur'an ve İncil'de Hz. Nuh" 1,1 Mn; Hayalhanem "İnanılmaz Hayatı" 1 Mn; İbrahim Soydan Erden "950 senelik ömür, bir avuç ümmet" 571 B.
 - Öneriler: hz nuh'un hayatı, hz nuh'un gemisi, nuh peygamberin hayatı, hz nuh animasyon.
 - Seçim: "Hayatı ve Gemisi" + 950 yıl vazgeçmeme sorusu; baba-oğul sahnesi merkezde.
+
+## 04 Hz. Hûd (29.12.2026)
+- Öne çıkanlar: İbrahim Soydan Erden "Hz.Hûd ve Âd Kavmi" 1,8 Mn; Hayalhanem İstanbul "Hz. Hud Peygamber'in İbretlik Hayatı" 1,1 Mn (1 yıl); Hayalhanem Almanya "Ad Kavminin Helak Oluşu" 731 B; Derin Mercek 126 B (9 ay).
+- Öneriler: hz hud hayatı, ad kavmi, ad kavminin helakı, ad kavmi nasıl helak oldu, ad kavmi irem şehri.
+- Seçim: "Hayatı ve Âd Kavmi" + yağmur sandıkları bulut sorusu. Kral Şeddad anlatılmadı, başlıkta kullanılmadı.
