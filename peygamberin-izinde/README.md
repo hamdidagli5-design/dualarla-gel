@@ -15,7 +15,7 @@ Render yarıda kesilirse aynı komutu tekrar çalıştır; biten parçaları atl
 Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 
 ## Bölüm yazma kuralları
-- Seslendirme metni en çok **1800 karakter** (ElevenLabs Starter: bölüm başına ~850 hak). 24-28 sahne.
+- Seslendirme metni en çok **1800 karakter** (ElevenLabs Starter, ayda 30.000 hak: ses + kelime dökümü bölüm başına ~2.400 hak; üretimden önce en az 2.500 hak kalmış olmalı, yoksa üretme ve bildir). 24-28 sahne.
 - Akış: merak uyandıran giriş, "Kimdi bu peygamber?", ayetlerle hayatı, bugüne ders, yorum sorusu, dua, sıradaki bölüm, abone çağrısı.
 - Her sahne resimli ve hareketli olur (aşağıdaki "Görsel dil"). Düz arka planlı eski `V` sahnesi yeni bölümlerde kullanılmaz. Örnek bölüm: `05_salih.py`.
 - Peygamberlerin yüzü ya da insan sureti çizilmez; nesne, ışık ve yazı kullanılır.
