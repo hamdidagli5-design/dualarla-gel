@@ -9,7 +9,9 @@ m=importlib.util.spec_from_file_location('bolum',sys.argv[2]);M=importlib.util.m
 D=dict(etiket=M.ETIKET,sahneler=M.S);is_=sys.argv[1]
 def kareler(j,O):
     J=json.load(open(j));b=0;T=[]
-    for s in J['sahneler']: b+=s['s'];T.append(round(b-.5,2))
+    for s in J['sahneler']:                      # her kamera cekiminden bir kare
+        n=len(s.get('cek',[1]));A=s['alt'];B=[0]+([a[0] for a in A[:-1]] if n==len(A) else [s['s']*i/n for i in range(1,n)])+[s['s']]
+        T+=[round(b+B[i+1]-.5,2) for i in range(n)];b+=s['s']
     for f in O.glob('k_*.png'): f.unlink()
     calis('python3',H/'ciz.py',j,O/'k_',*T)
     calis('ffmpeg','-v','error','-y','-i',O/'k_%02d.png','-vf',f'scale=480:-1,tile=4x{-(-len(T)//4)}:padding=5','-frames:v','1',O/'kontrol.jpg')
@@ -43,7 +45,7 @@ q=sp.run(['ffmpeg','-hide_banner','-i',O/'e2.wav','-af','loudnorm=print_format=j
 I=float(q.split('"input_i" : "')[1].split('"')[0])
 calis('ffmpeg','-v','error','-y','-i',O/'e2.wav','-af',f'volume={-14-I}dB,aresample=192000,alimiter=limit=0.80:attack=4:release=80:level=false,aresample=48000',O/'son.wav')
 kareler(j2,O)
-P=[sp.Popen(['python3',H/'ciz.py',j2,O/f'p{i}.mp4','par',str(i)]) for i in (0,1)]
+P=[sp.Popen(['python3',H/'ciz.py',j2,O/f'p{i}.mp4','par',str(i),'2']) for i in (0,1)]
 assert all(p.wait()==0 for p in P)
 (O/'l.txt').write_text('file p0.mp4\nfile p1.mp4\n')
 calis('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',O/'l.txt','-i',O/'son.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O/f'{AD}.mp4')

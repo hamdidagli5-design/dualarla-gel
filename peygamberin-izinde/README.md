@@ -9,13 +9,13 @@ YouTube @1peygamberinizinde, kanal kimliği `UCxxTsqyjt970c8GD7FSxrrg`. 3 günde
 ## Komutlar
     python3 sistem/uret.py metin bolumler/NN_ad.py          # seslendirilecek metin + karakter sayısı
     python3 sistem/uret.py kare  bolumler/NN_ad.py CIKTI    # kontrol.jpg
-    python3 sistem/uret.py video bolumler/NN_ad.py SES CIKTI NN_Ad   # ~5 dk; mp4 + jpg kapak
+    python3 sistem/uret.py video bolumler/NN_ad.py SES CIKTI NN_Ad   # resimli bölümde ~15 dk: arka planda çalıştır, bitmesini bekle; mp4 + jpg kapak (mp4 95 MB'ı geçmemeli, GitHub sınırı)
 Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 
 ## Bölüm yazma kuralları
 - Seslendirme metni en çok **1800 karakter** (ElevenLabs aylık hakkı 10 bölüme yetsin). 24-28 sahne.
 - Akış: merak uyandıran giriş, "Kimdi bu peygamber?", ayetlerle hayatı, bugüne ders, yorum sorusu, dua, sıradaki bölüm, abone çağrısı.
-- Her bölümün açısı, örnekleri ve 2-4 özgün çizimi (`cizim`, SVG) farklı olsun; şablon tekrarı gibi durmasın.
+- Her sahne resimli ve hareketli olur (aşağıdaki "Görsel dil"). Düz arka planlı eski `V` sahnesi yeni bölümlerde kullanılmaz. Örnek bölüm: `05_salih.py`.
 - Peygamberlerin yüzü ya da insan sureti çizilmez; nesne, ışık ve yazı kullanılır.
 - Ayet meali Diyanet mealinden, sure ve ayet numarasıyla; her ayet en az iki kaynaktan doğrulanır.
 - Kur'an ve sahih hadis dışındaki her bilgi "rivayete göre" / "tefsirlerde" diye anılır. Doğrulanamayan bilgi yazılmaz. İhtilafta "Doğrusunu Allah bilir".
@@ -23,6 +23,17 @@ Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 - `alt` cümleleri kısa olsun, her biri nokta, soru işareti ya da iki nokta ile bitsin. "..." ve parantez kullanma.
 - Ayet/hadis kartında tırnak içindeki cümle `alt` listesinin son öğesi olur, önünde `pil` başlık bulunur.
 - Kapak: `KAPAK=dict(ust='Hz. X’in', alt='Hayatı', not_='kısa merak sorusu, en çok 28 harf')`. Sahne `sistem/arka/NN.jpg` dosyasından gelir (NN bölüm numarası); yoksa `genel.jpg` kullanılır ve bildirimde söylenir. Sorunun cevabı videoda olmalı.
+
+## Görsel dil (kullanıcı isteği, 24.12.2026: daha çok görsel, daha çok kamera açısı, her bölüm bir öncekinden iyi)
+- Sahne: `Y([R('resim',bas,son,...),...],[altyazı],[yazılar])`. `R` tek kamera çekimidir; alanları `sistem/kit.py` içinde anlatılır. Resimler `sistem/resim/`, kaynak 16:9.
+- Bölüm başına en az **14 farklı resim** ve **30 çekim**. Uzun ya da iki cümleli sahnede kamera değişir. Aynı resim tekrar kullanılacaksa başka kadraj, yön ve ışıkla.
+- Açılar sırayla değişsin: kuş bakışı, yerden yukarı, tepeden dik, yakın plan, uzak genel plan, içeriden dışarı, tünelde ilerleme. Art arda iki çekim aynı yöne gitmesin.
+- Hareketin anlamı olsun: yaklaşma = gerilim, uzaklaşma = yalnızlık/sonuç, yükselme = umut, sarsıntı ve şimşek yalnız azap anında. Dua ve ayet sahnesi sakin kalır.
+- Derinlik (`der`,`nok`) resme göre verilir; öndeki nesne `nok` ile işaretlenir. Merkez yakınlığa göre kenardan taşmamalı (yakınlık z ise merkez 0.5/z ile 1-0.5/z arasında).
+- Ayet kartı altta (y=760) durur, resmin konusunu kapatmaz. Büyük yazı bölüm başına en çok 7 kez.
+- Resim tarzı: sinematik yağlı boya, altın ve lacivert, hacimli ışık; insan, yüz, heykel, yazı yok. Üretim: ücretsiz Gemini uygulaması (yerleşik tarayıcı). Bulutta resim üretilemiyorsa `sistem/resim/` ve `sistem/arka/` içindeki uygun resimler yeni kadrajlarla kullanılır.
+- `kare` çıktısında her çekime bak; `video` bitince farklı saniyelerden kareleri de kontrol et.
+- Her bölümden sonra `analiz.md` içine "bir sonrakinde geliştirilecek" diye bir satır yaz ve sonrakinde uygula.
 
 ## Rakip analizi, başlık ve açıklama (her bölümde, metni yazmadan önce)
 1. **Aranan ifade:** YouTube önerilerine bak: `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=tr&q=hz nuh` ve `q=nuh peygamber` (tarayıcıyla). Öneriler arama hacmi vermez; sayı uydurma.
