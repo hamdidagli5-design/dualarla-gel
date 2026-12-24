@@ -10,10 +10,12 @@ YouTube @1peygamberinizinde, kanal kimliği `UCxxTsqyjt970c8GD7FSxrrg`. 3 günde
     python3 sistem/uret.py metin bolumler/NN_ad.py          # seslendirilecek metin + karakter sayısı
     python3 sistem/uret.py kare  bolumler/NN_ad.py CIKTI    # kontrol.jpg
     python3 sistem/uret.py video bolumler/NN_ad.py SES CIKTI NN_Ad   # resimli bölümde ~15 dk: arka planda çalıştır, bitmesini bekle; mp4 + jpg kapak (mp4 95 MB'ı geçmemeli, GitHub sınırı)
+ElevenLabs sesi (Ömür, `eleven_v4`): mp3 inince `creative_transcribe_audio` ile kelime saatleri alınır, `transcripts[0].words` bir JSON'a yazılıp komutun sonuna eklenir: `... NN_Ad KELIME.json`. `sistem/nefes.py` cümle aralarına nefes ekler.
+Render yarıda kesilirse aynı komutu tekrar çalıştır; biten parçaları atlar.
 Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 
 ## Bölüm yazma kuralları
-- Seslendirme metni en çok **1800 karakter** (ElevenLabs aylık hakkı 10 bölüme yetsin). 24-28 sahne.
+- Seslendirme metni en çok **1800 karakter** (ElevenLabs Starter: bölüm başına ~850 hak). 24-28 sahne.
 - Akış: merak uyandıran giriş, "Kimdi bu peygamber?", ayetlerle hayatı, bugüne ders, yorum sorusu, dua, sıradaki bölüm, abone çağrısı.
 - Her sahne resimli ve hareketli olur (aşağıdaki "Görsel dil"). Düz arka planlı eski `V` sahnesi yeni bölümlerde kullanılmaz. Örnek bölüm: `05_salih.py`.
 - Peygamberlerin yüzü ya da insan sureti çizilmez; nesne, ışık ve yazı kullanılır.
@@ -26,7 +28,7 @@ Hizalama "SUPHELI" derse ses metinle uyuşmuyordur: video yayınlanmaz.
 
 ## Görsel dil (kullanıcı isteği, 24.12.2026: daha çok görsel, daha çok kamera açısı, her bölüm bir öncekinden iyi)
 - Sahne: `Y([R('resim',bas,son,...),...],[altyazı],[yazılar])`. `R` tek kamera çekimidir; alanları `sistem/kit.py` içinde anlatılır. Resimler `sistem/resim/`, kaynak 16:9.
-- Bölüm başına en az **14 farklı resim** ve **30 çekim**. Uzun ya da iki cümleli sahnede kamera değişir. Aynı resim tekrar kullanılacaksa başka kadraj, yön ve ışıkla.
+- Bölüm başına en az **14 farklı resim** ve 30-38 çekim. **Geçişler göz yormaz** (kullanıcı isteği): her çekim en az ~3 saniye, yumuşak geçiş, sakin hareket (`SAKIN` katsayısı), bölüm başına en çok 3 yumuşak şimşek. Aynı resim tekrar kullanılacaksa başka kadraj, yön ve ışıkla.
 - Açılar sırayla değişsin: kuş bakışı, yerden yukarı, tepeden dik, yakın plan, uzak genel plan, içeriden dışarı, tünelde ilerleme. Art arda iki çekim aynı yöne gitmesin.
 - Hareketin anlamı olsun: yaklaşma = gerilim, uzaklaşma = yalnızlık/sonuç, yükselme = umut, sarsıntı ve şimşek yalnız azap anında. Dua ve ayet sahnesi sakin kalır.
 - Derinlik (`der`,`nok`) resme göre verilir; öndeki nesne `nok` ile işaretlenir. Merkez yakınlığa göre kenardan taşmamalı (yakınlık z ise merkez 0.5/z ile 1-0.5/z arasında).

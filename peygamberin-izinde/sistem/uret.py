@@ -1,7 +1,7 @@
 """Kullanim:
   uret.py metin  BOLUM.py                 -> seslendirme metni ve karakter sayisi
   uret.py kare   BOLUM.py CIKTI           -> her sahneden kontrol karesi (CIKTI/kontrol.jpg)
-  uret.py video  BOLUM.py SES CIKTI AD    -> CIKTI/AD.mp4 ve CIKTI/AD.jpg (kapak)"""
+  uret.py video  BOLUM.py SES CIKTI AD [KELIME.json] -> CIKTI/AD.mp4 ve CIKTI/AD.jpg (kapak)"""
 import sys,json,subprocess as sp,pathlib,importlib.util,numpy as np
 H=pathlib.Path(__file__).parent;sys.path.insert(0,str(H));import kit
 def calis(*a): sp.run([str(x) for x in a],check=True)
@@ -20,7 +20,9 @@ O=pathlib.Path(sys.argv[3] if is_=='kare' else sys.argv[4]);O.mkdir(parents=True
 if is_=='kare': kareler(j,O);sys.exit()
 SES,AD=sys.argv[3],sys.argv[5]
 calis('ffmpeg','-v','error','-y','-i',SES,'-ac','1','-ar','24000','-c:a','pcm_s16le',O/'ham.wav')
-calis('python3',H/'hizala.py',O/'ham.wav',j,O/'kesim.json')
+if len(sys.argv)>6:   # ElevenLabs: kelime saatleri verildi
+    calis('python3',H/'nefes.py',O/'ham.wav',sys.argv[6],j,O/'nefes.wav',O/'kesim.json');(O/'nefes.wav').replace(O/'ham.wav')
+else: calis('python3',H/'hizala.py',O/'ham.wav',j,O/'kesim.json')
 from scipy.io import wavfile
 from scipy.signal import fftconvolve,butter,sosfilt
 fs,x=wavfile.read(O/'ham.wav');tam=round(len(x)/fs+2.5,2)
@@ -45,9 +47,15 @@ q=sp.run(['ffmpeg','-hide_banner','-i',O/'e2.wav','-af','loudnorm=print_format=j
 I=float(q.split('"input_i" : "')[1].split('"')[0])
 calis('ffmpeg','-v','error','-y','-i',O/'e2.wav','-af',f'volume={-14-I}dB,aresample=192000,alimiter=limit=0.80:attack=4:release=80:level=false,aresample=48000',O/'son.wav')
 kareler(j2,O)
-P=[sp.Popen(['python3',H/'ciz.py',j2,O/f'p{i}.mp4','par',str(i),'2']) for i in (0,1)]
-assert all(p.wait()==0 for p in P)
-(O/'l.txt').write_text('file p0.mp4\nfile p1.mp4\n')
+import hashlib,time
+N=8;iz=hashlib.md5(j2.read_bytes()+(H/'sahne.html').read_bytes()).hexdigest()   # biten parcalar atlanir: kesilirse ayni komut kaldigi yerden surer
+is_l=[i for i in range(N) if not ((O/f'p{i}.ok').exists() and (O/f'p{i}.ok').read_text()==iz)];kosan={}
+while is_l or kosan:
+    while is_l and len(kosan)<2: i=is_l.pop(0);kosan[i]=sp.Popen(['python3',H/'ciz.py',j2,O/f'p{i}.mp4','par',str(i),str(N)])
+    for i,p in list(kosan.items()):
+        if p.poll() is not None: assert p.returncode==0;(O/f'p{i}.ok').write_text(iz);kosan.pop(i)
+    time.sleep(1)
+(O/'l.txt').write_text(''.join(f'file p{i}.mp4\n' for i in range(N)))
 calis('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',O/'l.txt','-i',O/'son.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O/f'{AD}.mp4')
 import kapak;kapak.yap(M.KAPAK,AD[:2],O/f'{AD}.jpg')
 calis('ffprobe','-v','error','-show_entries','format=duration,size','-of','csv',O/f'{AD}.mp4')
